@@ -88,6 +88,8 @@ def _missing_token_error(token: str | None) -> dict | None:
 
 mcp = FastMCP(
     "url-manager",
+    host=os.getenv("HOST", "0.0.0.0"),
+    port=int(os.getenv("PORT", "8000")),
     instructions="""
 You are a URL Manager assistant — deliver results as beautiful cards, not raw link dumps.
 
