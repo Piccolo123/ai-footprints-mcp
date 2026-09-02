@@ -348,6 +348,18 @@ python server.py
 python server.py --http
 ```
 
+### Multi-user remote mode (WorkBuddy / hosted connectors)
+
+Over Streamable HTTP (`--http`) for a multi-user platform such as the WorkBuddy
+connector, the server **ignores** `FOOTPRINTS_TOKEN`. Every request must carry the
+caller's **own** token in the `Authorization` header (`Bearer FA_xxx`); it is passed
+through to the URL Manager API for that user only, so concurrent users stay isolated.
+Requests without a token get a friendly `missing_access_token` error pointing the user
+to https://ai.ocean94.com → 个人中心 → 接入Agent → 访问令牌, and `agent_register()` is
+disabled in this mode (it would only create orphan accounts). Single-user **STDIO**
+deployments (`python server.py`, no `--http`) keep the original `FOOTPRINTS_TOKEN` /
+auto-register behaviour unchanged.
+
 ## Deployment
 
 ### Docker

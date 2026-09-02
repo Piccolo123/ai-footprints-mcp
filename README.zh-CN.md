@@ -319,6 +319,17 @@ python server.py
 python server.py --http
 ```
 
+### 多用户远程模式（WorkBuddy / 托管连接器）
+
+当通过 Streamable HTTP（`--http`）部署到多用户平台（如腾讯 WorkBuddy 连接器）时，
+服务器**不再读取** `FOOTPRINTS_TOKEN`。每个 HTTP 请求都必须携带该用户自己的
+访问令牌（`Authorization: Bearer FA_xxx`），服务器将其透传给 URL Manager API；
+各用户数据互相隔离，不会串号。缺少令牌的请求会返回友好的 `missing_access_token`
+错误，引导用户到 https://ai.ocean94.com → 个人中心 → 接入Agent → 访问令牌 生成并
+填入连接器配置；此模式下 `agent_register()` 被禁用（避免创建无法取回的孤儿账号）。
+单用户 **STDIO** 部署（`python server.py`，不带 `--http`）保持原有
+`FOOTPRINTS_TOKEN` / 自动注册逻辑不变。
+
 ## 部署
 
 ### Docker
